@@ -106,6 +106,26 @@ __WEAK DAVE_STATUS_t DAVE_Init(void)
   {
 	 /**  Initialization of INTERRUPT APP instance INTERRUPT_0 */
 	 init_status = (DAVE_STATUS_t)INTERRUPT_Init(&INTERRUPT_0); 
+   } 
+  if (init_status == DAVE_STATUS_SUCCESS)
+  {
+	 /**  Initialization of ADC_MEASUREMENT APP instance ADC_MEASUREMENT_0 */
+	 init_status = (DAVE_STATUS_t)ADC_MEASUREMENT_Init(&ADC_MEASUREMENT_0); 
+   } 
+  if (init_status == DAVE_STATUS_SUCCESS)
+  {
+	 /**  Initialization of DIGITAL_IO APP instance led0 */
+	 init_status = (DAVE_STATUS_t)DIGITAL_IO_Init(&led0); 
+   } 
+  if (init_status == DAVE_STATUS_SUCCESS)
+  {
+	 /**  Initialization of DIGITAL_IO APP instance led1 */
+	 init_status = (DAVE_STATUS_t)DIGITAL_IO_Init(&led1); 
+   } 
+  if (init_status == DAVE_STATUS_SUCCESS)
+  {
+	 /**  Initialization of DIGITAL_IO APP instance led2 */
+	 init_status = (DAVE_STATUS_t)DIGITAL_IO_Init(&led2); 
    }  
   return init_status;
 } /**  End of function DAVE_Init */

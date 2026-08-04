@@ -10,20 +10,25 @@
  *  - Priorities reflect task periods (Rate Monotonic Scheduling): BlowerCtrl
  *    reacts to the shorter-period signal, so it gets osPriorityHigh;
  *    BlowerTest (200ms) stays at osPriorityNormal.
+ *  - AdcTask (AdcTask.c) is the new low-priority task: polls the boot kit's
+ *    potentiometer (P2.5) once a second and shows the level on LEDs P4.0-P4.2.
  */
 #include "DAVE.h"
 #include "BlowerSpeedCtrl.h"
 #include "BlowerTest.h"
+#include "AdcTask.h"
 #include "MessageQueue.h"
 
 osThreadId tid_BlowerSpeedCtrlThread;
 osThreadId tid_BlowerTestThread;
+osThreadId tid_AdcTaskThread;
 
 osMessageQDef(message_q, 5, uint32_t);   // 5-element queue, holds blower speed (0-7)
 osMessageQId message_q_id;
 
 osThreadDef(runBlowerSpeedCtrl, osPriorityHigh,   1, 512);
 osThreadDef(runBlowerTest,      osPriorityNormal, 1, 512);
+osThreadDef(runAdcTask,         osPriorityLow,    1, 512);
 
 // -------------------------------------------------------------------------
 // Tick ISR for FreeRTOS runtime tracing (configGENERATE_RUN_TIME_STATS) -
@@ -54,6 +59,8 @@ int main(void)
 #ifdef TESTMODE
     tid_BlowerTestThread = osThreadCreate(osThread(runBlowerTest), NULL);
 #endif
+
+    tid_AdcTaskThread = osThreadCreate(osThread(runAdcTask), NULL);
 
     osKernelStart();
 

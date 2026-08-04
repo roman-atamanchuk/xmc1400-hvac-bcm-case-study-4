@@ -78,6 +78,18 @@
 
 #include "TIMER/timer.h"
   
+
+#include "GLOBAL_ADC/global_adc.h"
+  
+
+#include "ANALOG_IO/analog_io.h"
+  
+
+#include "ADC_MEASUREMENT/adc_measurement.h"
+  
+
+#include "DIGITAL_IO/digital_io.h"
+  
 	
 
 /**********************************************************************************************************************
